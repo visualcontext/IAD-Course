@@ -16,7 +16,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);
      font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
-.wrap{max-width:860px;margin:0 auto;padding:0 24px 96px}
+.wrap{max-width:816px;margin:0 auto;padding:0 24px 96px}
 
 header{padding:72px 0 34px;border-bottom:1px solid var(--line);margin-bottom:10px}
 .masthead-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:20px}
@@ -27,16 +27,16 @@ h1{font-family:var(--display);font-size:46px;line-height:1.1;letter-spacing:-.02
 .standfirst{font-size:20px;line-height:1.5;color:var(--mute);max-width:62ch;margin:0}
 
 section{padding-top:46px}
-.sec-head{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--line);
-          padding-top:26px}
-.sec-num{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.1em;
-         color:var(--petrol);flex:0 0 30px}
+/* Alain, 31.12.2026: alles bündig links, nichts eingerückt. Die Nummer steht darum über dem Titel */
+.sec-head{border-top:1px solid var(--line);padding-top:26px}
+.sec-num{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.1em;
+         color:var(--petrol-deep);margin-bottom:4px}.sec-num:empty{display:none}
 .sec-head h2{font-family:var(--display);font-size:28px;line-height:1.2;letter-spacing:-.01em;
              font-weight:600;margin:0}
 .sec-meta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--mute);
-          margin:6px 0 0 44px}
-.body-col{margin-left:44px;margin-top:16px}
-@media(max-width:620px){.body-col,.sec-meta{margin-left:0}}
+          margin:6px 0 0}
+.body-col{margin-top:16px}
+blockquote{margin:0 0 18px;color:var(--petrol-deep);font-weight:500}blockquote p{margin-bottom:10px}
 
 h3{font-family:var(--display);font-size:20px;font-weight:600;margin:30px 0 6px}
 p{margin:0 0 15px;max-width:74ch}
@@ -48,11 +48,11 @@ hr{display:none}
 
 ul,ol{margin:0 0 16px;padding-left:22px;max-width:74ch}
 li{margin-bottom:8px}
-ul{list-style:none;padding-left:22px}
+ul{list-style:none;padding-left:18px}
 ul li{position:relative}
-ul li::before{content:'';position:absolute;left:-16px;top:11px;width:6px;height:6px;
+ul li::before{content:'';position:absolute;left:-18px;top:11px;width:6px;height:6px;
               border-radius:50%;background:var(--petrol)}
-ul li.box::before{content:none}
+ul li.box::before{content:none}ul:has(>li.box){padding-left:0}
 ol{counter-reset:s;list-style:none;padding-left:26px}
 ol li{position:relative;counter-increment:s}
 ol li::before{content:counter(s);position:absolute;left:-26px;top:1px;width:19px;height:19px;
@@ -118,7 +118,7 @@ footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);
   .wrap{max-width:none;padding:0}.ende,a.eyebrow,footer{display:none}
   header{padding:0 0 9mm;margin:0;border:0}h1{font-size:30pt;margin-bottom:4mm}.standfirst{font-size:13pt;max-width:none}.eyebrow{font-size:8pt}
   .strahl{margin:9mm 2mm 0;height:28mm}.strahl b{font-size:10.5pt}.strahl span{font-size:8.5pt}.strahl .luecke,.strahl .woche b{font-size:8pt}
-  section{padding-top:9mm}header+section{padding-top:0}.sec-head{padding-top:6mm}.sec-head h2{font-size:18pt}.sec-num{font-size:9pt;flex-basis:8mm}.sec-head{gap:4mm}.body-col{margin:4mm 0 0 12mm}
+  section{padding-top:9mm}header+section{padding-top:0}.sec-head{padding-top:6mm}.sec-head h2{font-size:18pt}.sec-num{font-size:9pt;margin-bottom:1mm}.body-col{margin:4mm 0 0}
   h3{font-size:13pt;margin:7mm 0 1.5mm}p,ul,ol,.callout{max-width:none}p,li{orphans:3;widows:3}p{margin-bottom:3.4mm}li{margin-bottom:1.6mm}
   section:last-of-type li{font-size:9.5pt;margin-bottom:.9mm}section:last-of-type ul li::before{top:2mm}
   ul li::before{top:2.4mm;width:1.6mm;height:1.6mm}
@@ -398,4 +398,4 @@ footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);
 <li>Ihr braucht ein klares Ziel, das euer Projekt erreichen muss.</li>
 <li>Euer Projekt erfüllt ein echtes Bedürfnis.</li>
 </ul></div></section><footer>IAD17 Design 2. Semester · Schule für Gestaltung Bern und Biel · Alain Leclerc von Bonin, 2027</footer></div></body></html>
-<!-- Leseseite, gebaut aus Projektthemen_FS2027.md. Nicht hier ändern. Prüfsumme 4e255951de203f60 -->
+<!-- Leseseite, gebaut aus Projektthemen_FS2027.md. Nicht hier ändern. Prüfsumme 07551287066ef0ca -->
