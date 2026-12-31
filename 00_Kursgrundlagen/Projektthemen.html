@@ -87,9 +87,47 @@ code{font-family:var(--mono);font-size:.88em;background:var(--petrol-soft);
 footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);
        font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute)}
 
-@media print{body{background:#fff;font-size:11pt}.wrap{max-width:none;padding:0}
-             section{page-break-inside:auto}.callout,table{page-break-inside:avoid}}
-@media(max-width:620px){table{display:block;overflow-x:auto}h1{font-size:34px}.sec-head h2{font-size:23px}body{font-size:16px}}
+/* Zeitstrahl des Semesters, im Index und oben in den Skripten. Abstände im Massstab der Wochen */
+.strahl{position:relative;height:116px;margin:40px 8px 0;padding:0;list-style:none;max-width:none;font-family:var(--body);line-height:1.3}
+.strahl::before{content:'';position:absolute;left:0;right:0;top:36px;height:2px;background:#c3d3d1}
+.strahl li{position:absolute;top:0;margin:0;padding:0;white-space:nowrap}.strahl li::before{content:'';position:absolute;left:-8px;top:29px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;background:var(--petrol);border:3px solid var(--paper)}
+.strahl li>*{position:absolute;border:0}.strahl b{top:2px;font-family:var(--display);font-size:17px;font-weight:600;color:var(--ink)}.strahl a b:hover{color:var(--petrol-deep)}.strahl span{top:51px;font-size:14px;color:var(--ink)}
+.strahl a{position:static;border:0}.strahl a>*{position:absolute}
+.strahl .l b,.strahl .l span{left:-8px}.strahl .r b,.strahl .r span{right:-8px}.strahl .c b,.strahl .c span{transform:translateX(-50%)}
+.strahl .hier::before{left:-11px;top:26px;width:22px;height:22px;background:var(--signal)}.strahl .hier b{color:var(--signal-deep)}
+.strahl .luecke{top:76px;text-align:center;font-size:13px;color:var(--mute)}.strahl .luecke::before{content:none}
+.strahl .woche::before{left:0;top:32px;width:100%;height:10px;border:0;border-radius:5px;background:var(--ink)}.strahl .woche b,.strahl .woche span{right:0}.strahl .woche b{top:97px;font-family:var(--body);font-size:13px;font-weight:400;color:var(--mute)}
+@media screen and (max-width:620px){
+  .strahl{height:auto;margin:30px 0 0 7px;padding:0 0 0 22px;border-left:2px solid #c3d3d1}.strahl::before,.strahl .luecke{display:none}
+  .strahl li{position:relative;left:auto!important;width:auto!important;white-space:normal;padding:5px 0}.strahl li::before,.strahl .hier::before{left:-31px;top:8px;width:16px;height:16px}
+  .strahl li>*,.strahl a>*,.strahl b,.strahl span,.strahl .woche b{position:static;display:inline;transform:none!important;font-size:16px}.strahl b,.strahl .woche b{font-family:var(--display);font-weight:600;color:var(--ink);margin-right:10px}.strahl span{color:var(--mute)}
+  .strahl .woche::before{left:-29px;top:6px;width:10px;height:20px}}
+
+/* Am Ende jedes Skripts: PDF-Download */
+.ende{margin-top:56px}
+.pdf{display:block;padding:22px 24px;background:var(--petrol-soft);border:1px solid #bfdfd9;border-radius:12px;color:inherit;transition:border-color .15s,box-shadow .15s}
+.pdf:hover{border-color:var(--petrol);box-shadow:0 6px 18px rgba(22,32,43,.06)}.pdf:focus-visible{outline:2px solid var(--petrol);outline-offset:3px}
+.pdf b{display:block;font-family:var(--display);font-size:20px;font-weight:600;line-height:1.25;color:var(--petrol-deep)}.pdf span{display:block;margin-top:5px;font-size:15.5px;line-height:1.5;color:#3c5159}
+
+/* Druck und PDF: A4 mit Seitenzahlen. Titel bleiben beim Text, Zeilen von Tabellen werden nicht getrennt */
+@page{size:A4;margin:20mm 20mm 24mm;
+  @bottom-left{content:'IAD17 Design 2. Semester · Projektthemen FS2027';font:8pt 'Inter',sans-serif;color:#5d6b78;vertical-align:top;padding-top:7mm}
+  @bottom-right{content:counter(page) ' / ' counter(pages);font:8pt 'Inter',sans-serif;color:#5d6b78;vertical-align:top;padding-top:7mm}}
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;padding:0}.ende,a.eyebrow,footer{display:none}
+  header{padding:0 0 9mm;margin:0;border:0}h1{font-size:30pt;margin-bottom:4mm}.standfirst{font-size:13pt;max-width:none}.eyebrow{font-size:8pt}
+  .strahl{margin:9mm 2mm 0;height:28mm}.strahl b{font-size:10.5pt}.strahl span{font-size:8.5pt}.strahl .luecke,.strahl .woche b{font-size:8pt}
+  section{padding-top:9mm}header+section{padding-top:0}.sec-head{padding-top:6mm}.sec-head h2{font-size:18pt}.sec-num{font-size:9pt;flex-basis:8mm}.sec-head{gap:4mm}.body-col{margin:4mm 0 0 12mm}
+  h3{font-size:13pt;margin:7mm 0 1.5mm}p,ul,ol,.callout{max-width:none}p,li{orphans:3;widows:3}p{margin-bottom:3.4mm}li{margin-bottom:1.6mm}
+  section:last-of-type li{font-size:9.5pt;margin-bottom:.9mm}section:last-of-type ul li::before{top:2mm}
+  ul li::before{top:2.4mm;width:1.6mm;height:1.6mm}
+  h1,h2,h3,.sec-head,.callout{break-after:avoid}.callout,figure,li,tr{break-inside:avoid}
+  .callout{padding:3.5mm 5mm;margin:5mm 0}figure{margin:5mm 0}
+  img{width:auto;max-width:100%;max-height:88mm;border-radius:2mm}p>img{margin:5mm 0 2mm}.caption{font-size:9pt;margin-top:1.5mm}
+  table{margin:4mm 0 5mm;font-size:10pt;break-inside:avoid}table:has(tr:nth-child(9)){break-inside:auto}th{font-size:7.5pt;padding:0 4mm 1.8mm 0}td{padding:2mm 4mm 2mm 0}
+  p:has(+table),p:has(+ul),p:has(+ol){break-after:avoid}}
+@media screen and (max-width:620px){table{display:block;overflow-x:auto}h1{font-size:34px}.sec-head h2{font-size:23px}body{font-size:16px}}
 </style>
 </head>
 <body><div class="wrap"><header><div class="masthead-meta"><span class="eyebrow">IAD17 Design 2. Semester · Projektthemen</span><a class="eyebrow" href="../index.html">Alle Skripte und Folien</a></div><h1>Projektthemen FS2027</h1><p class="standfirst">Alain Leclerc von Bonin, 2027</p></header><section><div class="body-col"><p><a href="#t1">Markenerlebnis für Patagonia</a> · <a href="#t2">Projektthema: SBB</a> · <a href="#t3">Digitale Kampagne für Amnesty International</a> · <a href="#t4">Eigenes Projekt</a></p></div></section>
@@ -160,7 +198,7 @@ footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);
 <tr>
 <td>1. Mai</td>
 <td>Allein</td>
-<td>Erste vollständige Version, mit der Zielgruppe getestet</td>
+<td>Einfacher Prototyp, mit der Zielgruppe getestet, und eine gestaltete Seite</td>
 </tr>
 <tr>
 <td>4. Juni</td>
@@ -274,7 +312,7 @@ footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);
 <tr>
 <td>1. Mai</td>
 <td>Allein</td>
-<td>Erste vollständige Version, mit der Zielgruppe getestet</td>
+<td>Einfacher Prototyp, mit der Zielgruppe getestet, und eine gestaltete Seite</td>
 </tr>
 <tr>
 <td>4. Juni</td>
@@ -360,4 +398,4 @@ footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);
 <li>Ihr braucht ein klares Ziel, das euer Projekt erreichen muss.</li>
 <li>Euer Projekt erfüllt ein echtes Bedürfnis.</li>
 </ul></div></section><footer>IAD17 Design 2. Semester · Schule für Gestaltung Bern und Biel · Alain Leclerc von Bonin, 2027</footer></div></body></html>
-<!-- Leseseite, gebaut aus Projektthemen_FS2027.md. Nicht hier ändern. Prüfsumme 5784ddc27f13aa5b -->
+<!-- Leseseite, gebaut aus Projektthemen_FS2027.md. Nicht hier ändern. Prüfsumme 4e255951de203f60 -->
