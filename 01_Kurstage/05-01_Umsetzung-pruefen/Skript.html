@@ -440,9 +440,16 @@ ul.kasten{list-style:none;padding:0;margin:0 0 20px}ul.kasten li{margin:0;paddin
 </ol>
 <p>Früher fertig? Nehmt den nächsten Punkt.</p></div></section>
 <section id=auftrag><div class="sec-head"><span class="sec-num"></span><h2>Bis zum 4. Juni</h2></div><div class="body-col"><p>Am 4. Juni zeigt ihr eure Arbeit der Jury. Das sind Profis aus der Praxis, und wir sind dafür in der Schule. Es geht ihnen weniger um Farben und Formen. Sie wollen sehen, welchen Wert eure Idee hat und ob sie bei der Zielgruppe ankommt.</p>
-<div class="callout"><p><strong>Euer Auftrag:</strong> Verbessert eure drei Punkte, und gestaltet die Screens, die es für eure zentrale Idee noch braucht. Nicht die ganze App. Was ihr genau abgebt, steht bei den <a href="../../00_Kursgrundlagen/Projektthemen.html">Projektthemen</a>.</p>
-<p><strong>Gebt bis zum 3. Juni ab:</strong> euer finales Design und eine Präsentation von 8 Minuten, auf SharePoint im Ordner Dokumente/Design/2. Semester/Abgaben. Abgabe ist am Donnerstag, einen Tag vor der Jury.</p>
-<p><strong>Wer präsentiert?</strong> Ich wähle am 1. Mai aus und sage es euch im Einzelgespräch. Wer präsentieren will, darf das auch.</p></div>
+<div class="callout"><p><strong>Euer Auftrag:</strong> Verbessert eure drei Punkte, und gestaltet die Screens, die es für eure zentrale Idee noch braucht. Nicht die ganze App. Was ihr genau abgebt, steht bei den <a href="../../00_Kursgrundlagen/Projektthemen.html">Projektthemen</a>.</p></div>
+<p><strong>Bis zum 3. Juni gebt ihr ab:</strong></p>
+<ul>
+<li>einen Prototyp eurer Anwendung: in Figma, als HTML-Prototyp oder als Videos</li>
+<li>die drei wichtigsten Screens in der zweiten Bildschirmgrösse</li>
+<li>eine Präsentation von 8 Minuten</li>
+</ul>
+<p><strong>Bildschirmbreiten:</strong> Handy 320 px, Tablet 768 px, Desktop 1024 px.</p>
+<p>Legt alles auf SharePoint ab, im Ordner Dokumente/Design/2. Semester/Abgaben. Abgabe ist am Donnerstag, einen Tag vor der Jury.</p>
+<div class="callout"><p><strong>Wer präsentiert?</strong> Ich wähle am 1. Mai aus und sage es euch im Einzelgespräch. Wer präsentieren will, darf das auch.</p></div>
 <p><strong>Das empfehle ich euch:</strong></p>
 <ul>
 <li><strong>Zeigt das Design noch einmal Personen aus eurer Zielgruppe,</strong> bevor es ganz fertig ist. Dann könnt ihr noch etwas ändern.</li>
@@ -473,4 +480,4 @@ const text=()=>[...L.querySelectorAll('[data-z]')].map(z=>{const f=z.querySelect
 ko.addEventListener('click',async()=>{let ok=true;const t=text();try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}ko.textContent=ok?'Kopiert':'Das hat nicht geklappt';setTimeout(()=>ko.textContent='Kopieren',2500)});
 const M=[...document.querySelectorAll('ul.kasten input')].map(m=>[m,[...L.querySelectorAll('label[data-z]')].find(z=>z.dataset.z===m.dataset.z).querySelector('input')]),gleich=()=>M.forEach(([m,f])=>m.checked=f.checked);gleich();L.addEventListener('input',gleich);M.forEach(([m,f])=>m.addEventListener('change',()=>{f.checked=m.checked;merke()}));
 let uhr;le.addEventListener('click',()=>{if(le.dataset.ja){F.forEach(f=>f.type==='checkbox'?f.checked=false:f.value='');merke();gleich();clearTimeout(uhr);delete le.dataset.ja;le.textContent='Neu beginnen';F[0].focus()}else{le.dataset.ja=1;le.textContent='Wirklich alles leeren?';uhr=setTimeout(()=>{delete le.dataset.ja;le.textContent='Neu beginnen'},4000)}})})()</script></body></html>
-<!-- Leseseite, gebaut aus W17_Skript_Umsetzung-pruefen.md. Nicht hier ändern. Prüfsumme 8e92943288c05d8b -->
+<!-- Leseseite, gebaut aus W17_Skript_Umsetzung-pruefen.md. Nicht hier ändern. Prüfsumme e265c1333829a582 -->
